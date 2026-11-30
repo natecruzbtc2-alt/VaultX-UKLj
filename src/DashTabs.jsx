@@ -17,7 +17,7 @@ export function DashOverview() {
   const wallet      = getUserWallet(user?.email);
 
   const totalCryptoValue = useMemo(() =>
-    holdings.reduce((sum, h) => sum + h.qty * (prices[h.sym]?.price || 0), 0),
+    (holdings || []).reduce((sum, h) => sum + h.qty * (prices[h.sym]?.price || 0), 0),
   [holdings, prices]);
 
   const totalVal = (user?.balance || 0) + totalCryptoValue;
