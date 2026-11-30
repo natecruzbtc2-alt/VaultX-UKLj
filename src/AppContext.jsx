@@ -205,35 +205,20 @@ export function AppProvider({ children }) {
   // ── STARTUP + REALTIME ────────────────────────────────────────────────────────
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      try {
-        await loadAll();
-      } catch (e) {
-        console.warn("Startup load error:", e);
-      } finally {
-        // Always clear the loading state so the app can render, even if
-        // loading or realtime setup fails.
-        if (mounted) setLoading(false);
-      }
-    })();
+    (async () => { await loadAll(); if (mounted) setLoading(false); })();
 
-    let channel = null;
-    try {
-      channel = supabase.channel("vx_realtime_v1")
-        .on("postgres_changes", { event:"*", schema:"public", table:"vx_pending" },      () => { if(mounted) loadAll(); })
-        .on("postgres_changes", { event:"*", schema:"public", table:"vx_fees" },         () => { if(mounted) loadAll(); })
-        .on("postgres_changes", { event:"*", schema:"public", table:"vx_transactions" }, () => { if(mounted) loadAll(); })
-        .on("postgres_changes", { event:"*", schema:"public", table:"vx_wallets" },      () => { if(mounted) loadAll(); })
-        .subscribe();
-    } catch (e) {
-      console.warn("Realtime subscribe error:", e);
-    }
+    const channel = supabase.channel("vx_realtime_v1")
+      .on("postgres_changes", { event:"*", schema:"public", table:"vx_pending" },      () => { if(mounted) loadAll(); })
+      .on("postgres_changes", { event:"*", schema:"public", table:"vx_fees" },         () => { if(mounted) loadAll(); })
+      .on("postgres_changes", { event:"*", schema:"public", table:"vx_transactions" }, () => { if(mounted) loadAll(); })
+      .on("postgres_changes", { event:"*", schema:"public", table:"vx_wallets" },      () => { if(mounted) loadAll(); })
+      .subscribe();
 
     // Poll every 30s instead of 8s to avoid flooding
     const pollId = setInterval(() => { if(mounted) loadAll(); }, 30000);
     return () => {
       mounted = false;
-      if (channel) supabase.removeChannel(channel);
+      supabase.removeChannel(channel);
       clearInterval(pollId);
     };
   }, [loadAll]);
