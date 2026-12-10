@@ -2,6 +2,8 @@
 
 Gaston is a chief-of-staff agent. He runs a short meeting with four agents (Léa, Max, Nina and Sam), each with their own job, voice and window on screen. The team is described in [EQUIPE.md](EQUIPE.md).
 
+![Gaston in rehearsal mode](preview.png)
+
 **Everything uses demo data for now.** Every name, message and number in `demo-data.json` is invented.
 
 ## Run it on your computer
