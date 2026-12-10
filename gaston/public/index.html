@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gaston · Morning stand-up</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Gaston <span class="sub">morning stand-up</span></div>
+    <div class="demo-badge">DEMO DATA · every name and number is invented</div>
+    <div class="controls">
+      <label class="mode">
+        <select id="mode">
+          <option value="rehearsal">Rehearsal (no key)</option>
+          <option value="live">Live (Claude)</option>
+        </select>
+      </label>
+      <button id="voiceToggle" class="ghost" title="Mute or unmute voices">🔊 Voices on</button>
+      <button id="reset" class="ghost" title="Start a new meeting">↺ New meeting</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="grid" id="grid"></section>
+    <aside class="side">
+      <div class="window" id="window" hidden>
+        <div class="window-head"><span id="windowTitle"></span><button class="x" id="windowClose">×</button></div>
+        <div class="window-body" id="windowBody"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">Waiting for your yes <span id="pendingCount" class="count">0</span></div>
+        <div id="drafts" class="drafts"><p class="empty">Nothing yet. Agents prepare, you approve.</p></div>
+      </div>
+      <div class="panel" id="flagsPanel" hidden>
+        <div class="panel-head warn">Security flags</div>
+        <div id="flags"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="bignum" id="bignum" hidden>
+    <div class="bignum-agent" id="bignumAgent"></div>
+    <div class="bignum-main">
+      <div class="bignum-value" id="bignumValue"></div>
+      <div class="bignum-label" id="bignumLabel"></div>
+      <svg class="bignum-chart" id="bignumChart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+
+  <footer class="bottombar">
+    <div class="caption" id="caption">Say “Gaston, give me the morning brief.”</div>
+    <form id="ask" class="ask">
+      <button type="button" id="mic" class="mic" title="Hold to talk (Chrome)">🎙</button>
+      <input id="text" autocomplete="off" placeholder="Type to your team, or hold the mic…" />
+      <button type="submit" class="primary">Ask</button>
+    </form>
+    <div class="status" id="status"></div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

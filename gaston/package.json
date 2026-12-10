@@ -1,0 +1,17 @@
+{
+  "name": "gaston",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Gaston: a morning stand-up with your AI team",
+  "scripts": {
+    "start": "node server.js",
+    "rehearsal": "GASTON_MODE=rehearsal node server.js",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "dotenv": "^16.4.5"
+  }
+}
